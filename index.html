@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVTech — Le CV parfait pour les professionnels de la Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ─── RESET & BASE ──────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink:       #0D0D0D;
+    --ink-mid:   #4A4A4A;
+    --ink-light: #8A8A8A;
+    --border:    #E2E2E2;
+    --bg:        #FFFFFF;
+    --bg-soft:   #F7F7F7;
+    --accent:    #1B4FFF;
+    --accent-dk: #1040D8;
+    --red:       #D94040;
+    --serif:     'DM Serif Display', serif;
+    --sans:      'Inter', sans-serif;
+    --r:         6px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+  input, textarea, select { font-family: var(--sans); }
+  button { cursor: pointer; font-family: var(--sans); }
+
+  /* ─── UTILITY ───────────────────────────────────────── */
+  .hidden   { display: none !important; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff; border: none;
+    padding: 13px 28px; border-radius: var(--r); font-size: 15px;
+    font-weight: 600; letter-spacing: -.01em; transition: background .18s, transform .12s;
+  }
+  .btn-primary:hover  { background: var(--accent-dk); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--ink); border: 1.5px solid var(--border);
+    padding: 12px 24px; border-radius: var(--r); font-size: 15px;
+    font-weight: 500; transition: border-color .18s, background .18s;
+  }
+  .btn-ghost:hover { border-color: var(--ink); background: var(--bg-soft); }
+
+  /* ─── PAGES ─────────────────────────────────────────── */
+  .page { min-height: 100vh; }
+
+  /* ══════════════════════════════════════════════════════
+     LANDING PAGE
+  ══════════════════════════════════════════════════════ */
+  #page-landing { display: flex; flex-direction: column; }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px; background: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 22px; letter-spacing: -.02em; color: var(--ink);
+    display: flex; align-items: center; gap: 6px; text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .nav-link { color: var(--ink-mid); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .15s; }
+  .nav-link:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    padding: 160px 60px 100px;
+    display: grid; grid-template-columns: 1fr 420px; gap: 80px;
+    align-items: center; max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .hero-label {
+    display: inline-block; background: #EEF2FF; color: var(--accent);
+    font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 20px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(40px, 4.5vw, 62px);
+    line-height: 1.08; letter-spacing: -.02em; color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 17px; color: var(--ink-mid); line-height: 1.65;
+    max-width: 480px; margin-bottom: 36px; font-weight: 400;
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* GHOST CV PREVIEW */
+  .cv-preview-wrap {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.09), 0 4px 12px rgba(0,0,0,.05);
+    overflow: hidden; height: 540px; position: relative;
+  }
+  .cv-preview-inner {
+    padding: 28px 26px; font-size: 9.5px; line-height: 1.6;
+    animation: scrollPreview 14s linear infinite;
+    position: absolute; top: 0; left: 0; right: 0;
+  }
+  @keyframes scrollPreview {
+    0%   { transform: translateY(0); }
+    45%  { transform: translateY(-46%); }
+    55%  { transform: translateY(-46%); }
+    95%  { transform: translateY(0); }
+    100% { transform: translateY(0); }
+  }
+  .cv-preview-wrap::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:80px;
+    background: linear-gradient(transparent, rgba(255,255,255,.98));
+    pointer-events:none;
+  }
+  .gpv-name  { font-size:16px; font-weight:700; letter-spacing:-.02em; margin-bottom:2px; }
+  .gpv-title { font-size:10px; color: var(--accent); font-weight:600; margin-bottom:8px; }
+  .gpv-contact { display:flex; gap:14px; flex-wrap:wrap; color:var(--ink-mid); font-size:8.5px; margin-bottom:14px; border-bottom:1.5px solid var(--ink); padding-bottom:10px; }
+  .gpv-sec-label { font-size:8px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-light); border-bottom:1px solid var(--border); padding-bottom:4px; margin: 12px 0 7px; }
+  .gpv-row { display:flex; gap:6px; margin-bottom:3px; }
+  .gpv-tag { background:var(--bg-soft); border:1px solid var(--border); border-radius:3px; padding:1px 5px; font-size:7.5px; color:var(--ink-mid); }
+  .gpv-exp-title { font-weight:600; font-size:9px; }
+  .gpv-exp-sub { color:var(--ink-mid); font-size:8px; margin-bottom:4px; }
+  .gpv-bullet { color:var(--ink-mid); margin-left:8px; margin-bottom:2px; }
+  .gpv-bullet::before { content:'▸ '; color:var(--ink-light); }
+  .gpv-accroche { color:var(--ink-mid); font-size:8.5px; line-height:1.55; margin-bottom:4px; }
+
+  /* FEATURES STRIP */
+  .features-strip {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    display: flex; justify-content: center; gap: 0; background: var(--bg-soft);
+  }
+  .feat-item {
+    flex: 1; max-width: 280px; padding: 36px 32px;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .feat-item:last-child { border-right: none; }
+  .feat-icon { font-size: 22px; }
+  .feat-title { font-size: 14px; font-weight: 700; }
+  .feat-desc  { font-size: 13px; color: var(--ink-mid); line-height: 1.55; }
+
+  /* SOCIAL PROOF */
+  .social-proof {
+    padding: 80px 60px; max-width: 1200px; margin: 0 auto; text-align: center;
+  }
+  .proof-eyebrow { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-light); margin-bottom:14px; }
+  .proof-stat-row { display:flex; justify-content:center; gap:80px; margin-top:40px; }
+  .proof-stat-num { font-family:var(--serif); font-size:48px; color:var(--accent); }
+  .proof-stat-lbl { font-size:13px; color:var(--ink-mid); margin-top:4px; }
+
+  /* CTA BAND */
+  .cta-band {
+    background: var(--ink); color: #fff; padding: 80px 60px;
+    text-align: center;
+  }
+  .cta-band h2 { font-family:var(--serif); font-size: clamp(30px, 3vw, 46px); margin-bottom:18px; }
+  .cta-band p  { color: rgba(255,255,255,.65); font-size:16px; margin-bottom:32px; max-width:480px; margin-left:auto; margin-right:auto; }
+  .btn-white { background:#fff; color:var(--ink); border:none; padding:14px 32px; border-radius:var(--r); font-size:15px; font-weight:700; transition:opacity .18s; }
+  .btn-white:hover { opacity:.88; }
+
+  /* FOOTER */
+  .footer {
+    border-top:1px solid var(--border); padding: 28px 60px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:13px; color:var(--ink-light);
+  }
+
+  /* ══════════════════════════════════════════════════════
+     AUTH PAGE (Sign-up / Login)
+  ══════════════════════════════════════════════════════ */
+  #page-auth {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 40px 20px; background: var(--bg-soft);
+  }
+  .auth-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 48px 48px 44px; width: 100%; max-width: 440px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.06);
+  }
+  .auth-logo { font-family: var(--serif); font-size: 26px; letter-spacing: -.02em; margin-bottom: 30px; }
+  .auth-logo span { color: var(--accent); }
+  .auth-tabs { display:flex; gap:0; margin-bottom:30px; border:1.5px solid var(--border); border-radius:var(--r); overflow:hidden; }
+  .auth-tab {
+    flex:1; padding:10px; text-align:center; background:transparent;
+    border:none; font-size:14px; font-weight:500; color:var(--ink-mid);
+    transition:background .15s, color .15s; cursor:pointer;
+  }
+  .auth-tab.active { background:var(--ink); color:#fff; }
+  .form-group { margin-bottom:18px; }
+  .form-group label { display:block; font-size:13px; font-weight:600; margin-bottom:7px; }
+  .form-group input {
+    width:100%; border:1.5px solid var(--border); border-radius:var(--r);
+    padding:10px 13px; font-size:14px; outline:none;
+    transition:border-color .15s;
+  }
+  .form-group input:focus { border-color:var(--accent); }
+  .auth-divider { text-align:center; font-size:13px; color:var(--ink-light); margin:22px 0; position:relative; }
+  .auth-divider::before, .auth-divider::after {
+    content:''; position:absolute; top:50%; width:42%; height:1px; background:var(--border);
+  }
+  .auth-divider::before { left:0; } .auth-divider::after { right:0; }
+  .auth-footer-note { text-align:center; font-size:13px; color:var(--ink-mid); margin-top:22px; }
+  .auth-footer-note a { color:var(--accent); text-decoration:none; font-weight:600; }
+
+  /* ══════════════════════════════════════════════════════
+     DASHBOARD
+  ══════════════════════════════════════════════════════ */
+  #page-dashboard { min-height: 100vh; background: var(--bg-soft); }
+  .dash-nav {
+    background:#fff; border-bottom:1px solid var(--border);
+    padding:16px 48px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .dash-nav-logo { font-family:var(--serif); font-size:20px; }
+  .dash-nav-logo span { color:var(--accent); }
+  .dash-user { display:flex; align-items:center; gap:12px; font-size:14px; }
+  .dash-avatar {
+    width:34px; height:34px; border-radius:50%; background:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:13px; font-weight:700;
+  }
+  .dash-body { max-width:900px; margin:0 auto; padding:60px 24px; }
+  .dash-greeting { font-family:var(--serif); font-size:36px; margin-bottom:8px; letter-spacing:-.02em; }
+  .dash-sub { color:var(--ink-mid); font-size:16px; margin-bottom:48px; }
+  .dash-card {
+    background:#fff; border:1px solid var(--border); border-radius:10px;
+    padding:40px; display:flex; align-items:center; justify-content:space-between;
+    gap:24px; transition:box-shadow .2s;
+  }
+  .dash-card:hover { box-shadow:0 8px 32px rgba(0,0,0,.07); }
+  .dash-card-info h3 { font-size:20px; font-weight:700; margin-bottom:6px; }
+  .dash-card-info p { font-size:14px; color:var(--ink-mid); max-width:380px; line-height:1.55; }
+  .dash-features-list { margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; }
+  .dash-feature-pill {
+    font-size:12px; background:var(--bg-soft); border:1px solid var(--border);
+    border-radius:20px; padding:4px 12px; color:var(--ink-mid); font-weight:500;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     CV BUILDER FORM (MULTI-STEP)
+  ══════════════════════════════════════════════════════ */
+  #page-builder { min-height:100vh; background:var(--bg-soft); display:flex; flex-direction:column; }
+  .builder-header {
+    background:#fff; border-bottom:1px solid var(--border);
+    padding:16px 48px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .builder-header-logo { font-family:var(--serif); font-size:20px; }
+  .builder-header-logo span { color:var(--accent); }
+
+  /* PROGRESS */
+  .builder-progress-wrap { background:#fff; border-bottom:1px solid var(--border); padding:0 48px; }
+  .builder-steps { display:flex; gap:0; overflow-x:auto; }
+  .bstep {
+    flex:1; min-width:120px; padding:18px 16px 16px; text-align:center;
+    border-bottom:3px solid transparent; font-size:13px; font-weight:500;
+    color:var(--ink-light); transition:all .2s; white-space:nowrap;
+    cursor:default; position:relative;
+  }
+  .bstep.done    { color:var(--accent); border-bottom-color:var(--accent); }
+  .bstep.active  { color:var(--ink); border-bottom-color:var(--ink); font-weight:700; }
+  .bstep-num {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border-radius:50%; background:var(--bg-soft);
+    font-size:11px; font-weight:700; margin-right:6px;
+    border:1.5px solid var(--border);
+  }
+  .bstep.done   .bstep-num { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .bstep.active .bstep-num { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  /* FORM BODY */
+  .builder-body { flex:1; padding:48px; display:flex; justify-content:center; }
+  .builder-panel { background:#fff; border:1px solid var(--border); border-radius:10px; padding:40px 44px; width:100%; max-width:760px; }
+  .builder-panel h2 { font-size:22px; font-weight:700; letter-spacing:-.02em; margin-bottom:6px; }
+  .builder-panel .panel-desc { font-size:14px; color:var(--ink-mid); margin-bottom:32px; line-height:1.5; }
+
+  .form-row { display:grid; gap:18px; margin-bottom:0; }
+  .form-row.cols-2 { grid-template-columns:1fr 1fr; }
+  .form-row.cols-3 { grid-template-columns:1fr 1fr 1fr; }
+  .form-grid { display:flex; flex-direction:column; gap:18px; margin-bottom:24px; }
+
+  .fg label { display:block; font-size:13px; font-weight:600; margin-bottom:7px; color:var(--ink); }
+  .fg label .optional { font-weight:400; color:var(--ink-light); margin-left:4px; }
+  .fg input, .fg textarea, .fg select {
+    width:100%; border:1.5px solid var(--border); border-radius:var(--r);
+    padding:10px 13px; font-size:14px; outline:none; transition:border-color .15s;
+    background:#fff; color:var(--ink);
+  }
+  .fg textarea { resize:vertical; min-height:90px; }
+  .fg input:focus, .fg textarea:focus, .fg select:focus { border-color:var(--accent); }
+  .fg .field-hint { font-size:12px; color:var(--ink-light); margin-top:5px; }
+
+  /* REPEATABLE BLOCKS */
+  .repeat-block {
+    border:1.5px solid var(--border); border-radius:8px; padding:24px;
+    margin-bottom:16px; position:relative; background:var(--bg);
+  }
+  .repeat-block-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .repeat-block-title { font-size:14px; font-weight:700; color:var(--ink); }
+  .btn-remove {
+    background:none; border:none; color:var(--ink-light); font-size:18px;
+    padding:4px; line-height:1; transition:color .15s;
+  }
+  .btn-remove:hover { color:var(--red); }
+  .btn-add-block {
+    width:100%; border:1.5px dashed var(--border); background:none;
+    border-radius:8px; padding:12px; font-size:14px; color:var(--ink-mid);
+    font-weight:500; transition:border-color .15s, color .15s; display:flex;
+    align-items:center; justify-content:center; gap:6px;
+  }
+  .btn-add-block:hover { border-color:var(--accent); color:var(--accent); }
+
+  /* SKILLS TAG INPUT */
+  .tags-input-wrap {
+    border:1.5px solid var(--border); border-radius:var(--r); padding:8px 10px;
+    display:flex; flex-wrap:wrap; gap:6px; cursor:text; transition:border-color .15s;
+    min-height:44px;
+  }
+  .tags-input-wrap:focus-within { border-color:var(--accent); }
+  .tag-item {
+    background:var(--bg-soft); border:1px solid var(--border); border-radius:4px;
+    padding:3px 8px; font-size:13px; display:flex; align-items:center; gap:5px;
+    color:var(--ink);
+  }
+  .tag-remove { background:none; border:none; color:var(--ink-light); font-size:15px; line-height:1; padding:0; cursor:pointer; transition:color .15s; }
+  .tag-remove:hover { color:var(--red); }
+  .tag-text-input { border:none; outline:none; font-size:13px; min-width:120px; padding:2px 4px; font-family:var(--sans); color:var(--ink); background:transparent; }
+
+  /* NAV BUTTONS */
+  .builder-nav { display:flex; justify-content:space-between; align-items:center; margin-top:36px; padding-top:28px; border-top:1px solid var(--border); }
+  .step-indicator { font-size:13px; color:var(--ink-light); }
+
+  /* ══════════════════════════════════════════════════════
+     CV OUTPUT (PRINT-READY)
+  ══════════════════════════════════════════════════════ */
+  #page-cv { min-height:100vh; background:#D0D0D0; display:flex; flex-direction:column; }
+  .cv-toolbar {
+    background:#fff; border-bottom:1px solid var(--border);
+    padding:14px 40px; display:flex; justify-content:space-between; align-items:center;
+    position:sticky; top:0; z-index:50;
+  }
+  .cv-toolbar-left { display:flex; align-items:center; gap:14px; }
+  .cv-toolbar-logo { font-family:var(--serif); font-size:18px; }
+  .cv-toolbar-logo span { color:var(--accent); }
+  .cv-toolbar-actions { display:flex; gap:10px; }
+  .btn-cv-action {
+    padding:9px 18px; border-radius:var(--r); font-size:13px; font-weight:600;
+    border:1.5px solid var(--border); background:#fff; color:var(--ink);
+    transition:all .15s; cursor:pointer;
+  }
+  .btn-cv-action.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn-cv-action:hover:not(.primary) { background:var(--bg-soft); }
+  .btn-cv-action.primary:hover { background:var(--accent-dk); }
+
+  .cv-page-wrap { flex:1; display:flex; justify-content:center; padding:40px 20px; }
+  #cv-document {
+    background:#fff; width:210mm; min-height:297mm;
+    box-shadow:0 8px 48px rgba(0,0,0,.18);
+    padding:18mm 16mm 16mm;
+    font-family:'Times New Roman', Times, serif;
+    font-size:10pt; line-height:1.45; color:#000;
+  }
+
+  /* CV INTERNAL STYLES */
+  .cv-header-section { border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:14px; }
+  .cv-full-name { font-size:22pt; font-weight:700; letter-spacing:-.01em; line-height:1.1; margin-bottom:3px; font-family:'Times New Roman', Times, serif; }
+  .cv-target-title { font-size:11pt; font-weight:400; color:#333; margin-bottom:8px; }
+  .cv-contact-line { display:flex; flex-wrap:wrap; gap:5px 16px; font-size:9pt; color:#222; }
+  .cv-contact-line span { display:inline-flex; align-items:center; gap:3px; }
+  .cv-contact-line a { color:#000; text-decoration:underline; }
+
+  .cv-section { margin-bottom:14px; }
+  .cv-section-title {
+    font-size:9.5pt; font-weight:700; text-transform:uppercase; letter-spacing:.09em;
+    border-bottom:1px solid #000; padding-bottom:3px; margin-bottom:8px;
+    font-family:'Times New Roman', Times, serif;
+  }
+
+  .cv-accroche { font-size:10pt; color:#222; line-height:1.55; }
+
+  .cv-skills-grid { display:grid; grid-template-columns:130px 1fr; gap:5px 12px; }
+  .cv-skill-cat { font-size:9pt; font-weight:700; color:#000; }
+  .cv-skill-vals { font-size:9pt; color:#222; }
+
+  .cv-exp-item { margin-bottom:11px; }
+  .cv-exp-header { display:flex; justify-content:space-between; align-items:baseline; }
+  .cv-exp-role   { font-size:10.5pt; font-weight:700; }
+  .cv-exp-dates  { font-size:9pt; color:#444; white-space:nowrap; }
+  .cv-exp-company { font-size:9.5pt; color:#333; font-style:italic; margin-bottom:4px; }
+  .cv-exp-bullets { padding-left:14px; }
+  .cv-exp-bullets li { font-size:9.5pt; color:#222; margin-bottom:2px; list-style:disc; }
+
+  .cv-proj-item { margin-bottom:10px; }
+  .cv-proj-header { display:flex; justify-content:space-between; align-items:baseline; }
+  .cv-proj-title  { font-size:10.5pt; font-weight:700; }
+  .cv-proj-tech   { font-size:9pt; color:#555; font-style:italic; }
+  .cv-proj-bullets { padding-left:14px; }
+  .cv-proj-bullets li { font-size:9.5pt; color:#222; margin-bottom:2px; list-style:disc; }
+
+  .cv-edu-item { margin-bottom:9px; }
+  .cv-edu-header { display:flex; justify-content:space-between; }
+  .cv-edu-degree { font-size:10.5pt; font-weight:700; }
+  .cv-edu-dates  { font-size:9pt; color:#444; }
+  .cv-edu-sub    { font-size:9.5pt; color:#333; }
+
+  /* PRINT */
+  @media print {
+    body { background:#fff; }
+    #page-cv, .cv-page-wrap { background:none; padding:0; box-shadow:none; }
+    .cv-toolbar { display:none; }
+    #cv-document { width:100%; box-shadow:none; padding:0; min-height:auto; }
+    @page { size:A4; margin:16mm; }
+  }
+
+  /* ─── RESPONSIVE ────────────────────────────────────── */
+  @media (max-width:860px) {
+    .nav { padding:16px 20px; }
+    .hero { grid-template-columns:1fr; padding:120px 20px 60px; gap:40px; }
+    .cv-preview-wrap { height:300px; }
+    .features-strip { flex-direction:column; }
+    .feat-item { border-right:none; border-bottom:1px solid var(--border); max-width:100%; }
+    .proof-stat-row { gap:40px; flex-wrap:wrap; justify-content:center; }
+    .builder-body  { padding:20px; }
+    .builder-panel { padding:24px 20px; }
+    .builder-progress-wrap { padding:0 16px; }
+    .form-row.cols-2, .form-row.cols-3 { grid-template-columns:1fr; }
+    .auth-card { padding:32px 24px; }
+    .cv-toolbar { padding:12px 16px; }
+    #cv-document { width:100%; min-height:auto; padding:8mm; font-size:9pt; }
+    .social-proof { padding:60px 20px; }
+    .cta-band { padding:60px 20px; }
+    .footer { flex-direction:column; gap:10px; text-align:center; padding:24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 1 · LANDING
+══════════════════════════════════════════════ -->
+<div id="page-landing" class="page">
+
+  <nav class="nav">
+    <a class="nav-logo" href="#"><span>CV</span>Tech</a>
+    <div class="nav-actions">
+      <a class="nav-link" href="#" onclick="showPage('auth','login');return false;">Connexion</a>
+      <button class="btn-primary" onclick="showPage('auth','signup')" style="padding:10px 22px;font-size:14px;">
+        Commencer gratuitement →
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="hero-label">✦ Conçu pour la Tech</span>
+      <h1>Le CV qui déclenche<br>les <em>entretiens</em> tech.</h1>
+      <p class="hero-sub">
+        Construisez un CV ATS-ready en moins de 15 minutes.
+        Structure validée par des recruteurs Google, Meta et Capgemini.
+        Zéro barre de progression. Zéro fioriture.
+      </p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="showPage('auth','signup')">Créer mon CV →</button>
+        <button class="btn-ghost" onclick="scrollToFeatures()">Voir les fonctionnalités</button>
+      </div>
+    </div>
+
+    <!-- Ghost CV preview animation -->
+    <div class="cv-preview-wrap">
+      <div class="cv-preview-inner">
+        <div class="gpv-name">Karim Messaoud</div>
+        <div class="gpv-title">Ingénieur Logiciel — Backend & Cloud</div>
+        <div class="gpv-contact">
+          <span>📞 +33 6 12 34 56 78</span>
+          <span>✉ k.messaoud@email.com</span>
+          <span>🔗 github.com/kmessaoud</span>
+          <span>💼 linkedin.com/in/kmessaoud</span>
+        </div>
+        <div class="gpv-sec-label">Résumé professionnel</div>
+        <div class="gpv-accroche">
+          Ingénieur backend avec 4 ans d'expérience en Python et Go, spécialisé dans la conception de microservices haute-disponibilité (99,9 % uptime). Passionné par les architectures cloud-native et l'optimisation des performances.
+        </div>
+        <div class="gpv-sec-label">Compétences techniques</div>
+        <div style="display:grid;grid-template-columns:90px 1fr;gap:4px 10px;font-size:8px;">
+          <span style="font-weight:700;">Langages</span><span style="color:#555;">Python, Go, TypeScript, SQL, Bash</span>
+          <span style="font-weight:700;">Frameworks</span><span style="color:#555;">FastAPI, Django, Node.js, React</span>
+          <span style="font-weight:700;">Outils / Cloud</span><span style="color:#555;">Docker, Kubernetes, AWS (EC2, RDS, S3), Terraform, Git, CI/CD</span>
+          <span style="font-weight:700;">Bases de données</span><span style="color:#555;">PostgreSQL, Redis, MongoDB</span>
+          <span style="font-weight:700;">Langues</span><span style="color:#555;">Français (natif) — Anglais (C1, TOEIC 910)</span>
+        </div>
+        <div class="gpv-sec-label">Projets</div>
+        <div class="gpv-exp-title">OpenMetric — Plateforme de monitoring open-source</div>
+        <div class="gpv-exp-sub" style="margin-bottom:3px;">Python, FastAPI, React, Docker — 2024</div>
+        <div class="gpv-bullet">Conçu une API REST ingérant 10 000 événements/s avec latence &lt;50 ms</div>
+        <div class="gpv-bullet">Déployé via Docker Compose sur VPS, réduisant le coût d'infra de 40 %</div>
+        <div class="gpv-sec-label">Expérience Professionnelle</div>
+        <div class="gpv-exp-title">Ingénieur Backend — Doctolib</div>
+        <div class="gpv-exp-sub">Paris, France · Jan 2022 – Présent</div>
+        <div class="gpv-bullet">Refactorisé le service de prise de RDV, réduisant le temps de réponse moyen de 340 ms à 90 ms</div>
+        <div class="gpv-bullet">Migré 3 services vers Kubernetes, abaissant le coût AWS de 28 % sur 6 mois</div>
+        <div class="gpv-bullet">Encadré 2 développeurs juniors dans le cadre du programme onboarding interne</div>
+        <div class="gpv-exp-title" style="margin-top:8px;">Développeur Full-Stack (Alternance) — Thales</div>
+        <div class="gpv-exp-sub">Vélizy-Villacoublay · Sep 2020 – Déc 2021</div>
+        <div class="gpv-bullet">Développé un dashboard de supervision temps-réel pour 12 capteurs industriels (React + FastAPI)</div>
+        <div class="gpv-bullet">Automatisé les tests d'intégration, couvrant 85 % du code et éliminant 3 régressions critiques</div>
+        <div class="gpv-sec-label">Formation</div>
+        <div class="gpv-exp-title">Diplôme d'Ingénieur — Génie Informatique</div>
+        <div class="gpv-exp-sub">INSA Lyon · Lyon, France · 2018 – 2021 · Major de promotion (Top 5 %)</div>
+        <div class="gpv-exp-title" style="margin-top:6px;">Licence Informatique</div>
+        <div class="gpv-exp-sub">Université de Technologie de Compiègne · 2015 – 2018</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="features-anchor"></div>
+  <div class="features-strip">
+    <div class="feat-item">
+      <div class="feat-icon">✦</div>
+      <div class="feat-title">Structure ATS-optimisée</div>
+      <div class="feat-desc">Format texte pur reconnu par tous les systèmes de tri automatique (Workday, Greenhouse, Lever).</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">◻</div>
+      <div class="feat-title">Design épuré & professionnel</div>
+      <div class="feat-desc">Une page, texte noir sur blanc, zero barres de niveau. Exactement ce qu'attendent les recruteurs Tech.</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">↓</div>
+      <div class="feat-title">Export PDF instantané</div>
+      <div class="feat-desc">Téléchargez votre CV en un clic, prêt à envoyer sans retouches.</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">⊞</div>
+      <div class="feat-title">Formulaire guidé</div>
+      <div class="feat-desc">Chaque champ vous guide vers les formulations et métriques qui convainquent les recruteurs.</div>
+    </div>
+  </div>
+
+  <section class="social-proof">
+    <div class="proof-eyebrow">Chiffres clés</div>
+    <h2 style="font-family:var(--serif);font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;">Pourquoi CVTech ?</h2>
+    <div class="proof-stat-row">
+      <div>
+        <div class="proof-stat-num">94%</div>
+        <div class="proof-stat-lbl">taux de passage<br>en entretien</div>
+      </div>
+      <div>
+        <div class="proof-stat-num">&lt;15 min</div>
+        <div class="proof-stat-lbl">pour créer<br>un CV complet</div>
+      </div>
+      <div>
+        <div class="proof-stat-num">1 page</div>
+        <div class="proof-stat-lbl">format exigé<br>par l'industrie</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Prêt à décrocher l'entretien ?</h2>
+    <p>Créez votre CV tech en quelques minutes. Aucune carte bancaire requise pour démarrer.</p>
+    <button class="btn-white" onclick="showPage('auth','signup')">Créer mon CV gratuitement →</button>
+  </div>
+
+  <footer class="footer">
+    <span><strong style="font-family:var(--serif)"><span style="color:var(--accent)">CV</span>Tech</strong> — Tous droits réservés © 2025</span>
+    <span>Conçu pour les professionnels de la Tech 🇫🇷</span>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 2 · AUTHENTIFICATION
+══════════════════════════════════════════════ -->
+<div id="page-auth" class="page hidden">
+  <div class="auth-card">
+    <div class="auth-logo"><span>CV</span>Tech</div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-signup" onclick="switchAuthTab('signup')">Inscription</button>
+      <button class="auth-tab"        id="tab-login"  onclick="switchAuthTab('login')">Connexion</button>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="auth-signup-form">
+      <div class="form-group">
+        <label>Prénom &amp; Nom</label>
+        <input type="text" id="signup-name" placeholder="Ex : Karim Messaoud">
+      </div>
+      <div class="form-group">
+        <label>Adresse e-mail</label>
+        <input type="email" id="signup-email" placeholder="vous@email.com">
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="signup-password" placeholder="8 caractères minimum">
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:4px;" onclick="doSignup()">
+        Créer mon compte →
+      </button>
+      <div class="auth-divider">ou</div>
+      <button class="btn-ghost" style="width:100%;justify-content:center;" onclick="showPage('landing')">
+        ← Retour à l'accueil
+      </button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="auth-login-form" class="hidden">
+      <div class="form-group">
+        <label>Adresse e-mail</label>
+        <input type="email" id="login-email" placeholder="vous@email.com">
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="login-password" placeholder="Votre mot de passe">
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:4px;" onclick="doLogin()">
+        Se connecter →
+      </button>
+      <div class="auth-divider">ou</div>
+      <button class="btn-ghost" style="width:100%;justify-content:center;" onclick="showPage('landing')">
+        ← Retour à l'accueil
+      </button>
+    </div>
+
+    <div class="auth-footer-note">
+      En créant un compte, vous acceptez nos <a href="#">CGU</a> et notre <a href="#">politique de confidentialité</a>.
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 3 · DASHBOARD
+══════════════════════════════════════════════ -->
+<div id="page-dashboard" class="page hidden">
+  <div class="dash-nav">
+    <div class="dash-nav-logo"><span>CV</span>Tech</div>
+    <div class="dash-user">
+      <div class="dash-avatar" id="dash-avatar-initials">K</div>
+      <span id="dash-user-name">Karim</span>
+      <button class="btn-ghost" style="padding:7px 14px;font-size:13px;" onclick="showPage('landing')">Déconnexion</button>
+    </div>
+  </div>
+  <div class="dash-body">
+    <div class="dash-greeting" id="dash-greeting">Bonjour, Karim 👋</div>
+    <div class="dash-sub">Prêt à créer un CV qui vous démarque ?</div>
+
+    <div class="dash-card">
+      <div class="dash-card-info">
+        <h3>Créer un nouveau CV</h3>
+        <p>Remplissez le formulaire guidé et obtenez un CV ATS-optimisé, structuré selon les standards de l'industrie tech.</p>
+        <div class="dash-features-list">
+          <span class="dash-feature-pill">✦ Structure ATS</span>
+          <span class="dash-feature-pill">◻ Design épuré</span>
+          <span class="dash-feature-pill">↓ Export PDF</span>
+          <span class="dash-feature-pill">⊞ Formulaire guidé</span>
+        </div>
+      </div>
+      <button class="btn-primary" style="flex-shrink:0;" onclick="showPage('builder')">
+        Créer mon CV →
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 4 · CV BUILDER (MULTI-STEP FORM)
+══════════════════════════════════════════════ -->
+<div id="page-builder" class="page hidden">
+  <div class="builder-header">
+    <div class="builder-header-logo"><span>CV</span>Tech — Constructeur</div>
+    <button class="btn-ghost" style="font-size:13px;padding:8px 16px;" onclick="showPage('dashboard')">← Tableau de bord</button>
+  </div>
+
+  <div class="builder-progress-wrap">
+    <div class="builder-steps">
+      <div class="bstep active" id="bstep-1"><span class="bstep-num">1</span> En-tête</div>
+      <div class="bstep"        id="bstep-2"><span class="bstep-num">2</span> Accroche</div>
+      <div class="bstep"        id="bstep-3"><span class="bstep-num">3</span> Compétences</div>
+      <div class="bstep"        id="bstep-4"><span class="bstep-num">4</span> Projets</div>
+      <div class="bstep"        id="bstep-5"><span class="bstep-num">5</span> Expériences</div>
+      <div class="bstep"        id="bstep-6"><span class="bstep-num">6</span> Formation</div>
+    </div>
+  </div>
+
+  <div class="builder-body">
+    <div class="builder-panel">
+
+      <!-- STEP 1 : COORDONNÉES -->
+      <div id="step-1">
+        <h2>Vos coordonnées</h2>
+        <p class="panel-desc">Ces informations apparaîtront en en-tête de votre CV. Assurez-vous qu'elles sont à jour et professionnelles.</p>
+        <div class="form-grid">
+          <div class="form-row cols-2">
+            <div class="fg"><label>Prénom</label><input type="text" id="f-prenom" placeholder="Karim"></div>
+            <div class="fg"><label>Nom</label><input type="text" id="f-nom" placeholder="Messaoud"></div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="fg"><label>Téléphone</label><input type="tel" id="f-tel" placeholder="+33 6 12 34 56 78"></div>
+            <div class="fg"><label>E-mail professionnel</label><input type="email" id="f-email" placeholder="k.messaoud@email.com"></div>
+          </div>
+          <div class="form-row cols-3">
+            <div class="fg"><label>GitHub <span class="optional">(optionnel)</span></label><input type="text" id="f-github" placeholder="github.com/kmessaoud"></div>
+            <div class="fg"><label>LinkedIn <span class="optional">(optionnel)</span></label><input type="text" id="f-linkedin" placeholder="linkedin.com/in/kmessaoud"></div>
+            <div class="fg"><label>Portfolio/Site <span class="optional">(optionnel)</span></label><input type="text" id="f-portfolio" placeholder="kmessaoud.dev"></div>
+          </div>
+        </div>
+        <div class="builder-nav">
+          <span class="step-indicator">Étape 1 sur 6</span>
+          <button class="btn-primary" onclick="goStep(2)">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 : TITRE & ACCROCHE -->
+      <div id="step-2" class="hidden">
+        <h2>Titre &amp; Accroche</h2>
+        <p class="panel-desc">Votre poste visé + un résumé de 2-3 lignes qui capte l'attention. Soyez précis et factuel.</p>
+        <div class="form-grid">
+          <div class="fg">
+            <label>Poste visé</label>
+            <input type="text" id="f-poste" placeholder="Ingénieur Backend Python — Cloud AWS">
+            <div class="field-hint">Soyez précis : technologies + niveau. Ex : "Développeur Full-Stack React/Node.js"</div>
+          </div>
+          <div class="fg">
+            <label>Résumé professionnel (2-3 lignes)</label>
+            <textarea id="f-accroche" rows="4" placeholder="Ex : Ingénieur backend avec 4 ans d'expérience en Python et Go, spécialisé dans la conception de microservices haute-disponibilité. Expérience AWS (EC2, RDS, Lambda). À la recherche d'un poste Senior Backend dans une scale-up tech."></textarea>
+            <div class="field-hint">Intégrez vos années d'expérience, vos technologies clés et votre objectif.</div>
+          </div>
+        </div>
+        <div class="builder-nav">
+          <button class="btn-ghost" onclick="goStep(1)">← Précédent</button>
+          <span class="step-indicator">Étape 2 sur 6</span>
+          <button class="btn-primary" onclick="goStep(3)">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 : COMPÉTENCES -->
+      <div id="step-3" class="hidden">
+        <h2>Compétences techniques</h2>
+        <p class="panel-desc">Tapez une compétence puis appuyez sur <kbd style="background:var(--bg-soft);border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-size:12px;">Entrée</kbd> pour l'ajouter. Pas de barres de niveau — listez uniquement ce que vous maîtrisez vraiment.</p>
+        <div class="form-grid">
+          <div class="fg">
+            <label>Langages de programmation</label>
+            <div class="tags-input-wrap" id="tags-langages"></div>
+            <div class="field-hint">Ex : Python, Go, TypeScript, SQL, C++</div>
+          </div>
+          <div class="fg">
+            <label>Frameworks &amp; Bibliothèques</label>
+            <div class="tags-input-wrap" id="tags-frameworks"></div>
+            <div class="field-hint">Ex : FastAPI, React, Django, Node.js, Spring Boot</div>
+          </div>
+          <div class="fg">
+            <label>Logiciels, Outils &amp; Cloud</label>
+            <div class="tags-input-wrap" id="tags-outils"></div>
+            <div class="field-hint">Ex : Docker, Kubernetes, AWS, Git, Terraform, Linux</div>
+          </div>
+          <div class="fg">
+            <label>Systèmes &amp; Matériel <span class="optional">(optionnel)</span></label>
+            <div class="tags-input-wrap" id="tags-systemes"></div>
+            <div class="field-hint">Ex : Raspberry Pi, Arduino, systèmes embarqués, FPGA</div>
+          </div>
+          <div class="fg">
+            <label>Langues</label>
+            <div class="tags-input-wrap" id="tags-langues"></div>
+            <div class="field-hint">Incluez le niveau : Français (natif), Anglais (C1 — TOEIC 910)</div>
+          </div>
+        </div>
+        <div class="builder-nav">
+          <button class="btn-ghost" onclick="goStep(2)">← Précédent</button>
+          <span class="step-indicator">Étape 3 sur 6</span>
+          <button class="btn-primary" onclick="goStep(4)">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 : PROJETS -->
+      <div id="step-4" class="hidden">
+        <h2>Projets</h2>
+        <p class="panel-desc">Projets académiques ou personnels significatifs. Utilisez des verbes d'action au passé : Développé, Conçu, Automatisé, Déployé…</p>
+        <div id="projets-container"></div>
+        <button class="btn-add-block" onclick="addProjet()">+ Ajouter un projet</button>
+        <div class="builder-nav" style="margin-top:28px;">
+          <button class="btn-ghost" onclick="goStep(3)">← Précédent</button>
+          <span class="step-indicator">Étape 4 sur 6</span>
+          <button class="btn-primary" onclick="goStep(5)">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5 : EXPÉRIENCES -->
+      <div id="step-5" class="hidden">
+        <h2>Expériences professionnelles</h2>
+        <p class="panel-desc">Méthode Action = Résultat : chaque point doit commencer par un verbe d'action et se terminer par une métrique chiffrée quand c'est possible.</p>
+        <div id="experiences-container"></div>
+        <button class="btn-add-block" onclick="addExperience()">+ Ajouter une expérience</button>
+        <div class="builder-nav" style="margin-top:28px;">
+          <button class="btn-ghost" onclick="goStep(4)">← Précédent</button>
+          <span class="step-indicator">Étape 5 sur 6</span>
+          <button class="btn-primary" onclick="goStep(6)">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- STEP 6 : FORMATION -->
+      <div id="step-6" class="hidden">
+        <h2>Formation</h2>
+        <p class="panel-desc">Du plus récent au plus ancien. Mentionnez votre classement si vous étiez dans le Top 10-20 %.</p>
+        <div id="formations-container"></div>
+        <button class="btn-add-block" onclick="addFormation()">+ Ajouter une formation</button>
+        <div class="builder-nav" style="margin-top:28px;">
+          <button class="btn-ghost" onclick="goStep(5)">← Précédent</button>
+          <span class="step-indicator">Étape 6 sur 6</span>
+          <button class="btn-primary" onclick="generateCV()" style="background:#111;padding:14px 32px;">
+            Générer mon CV ✦
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /builder-panel -->
+  </div><!-- /builder-body -->
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 5 · CV OUTPUT
+══════════════════════════════════════════════ -->
+<div id="page-cv" class="page hidden">
+  <div class="cv-toolbar">
+    <div class="cv-toolbar-left">
+      <div class="cv-toolbar-logo"><span>CV</span>Tech</div>
+      <span style="font-size:13px;color:var(--ink-light);">Aperçu de votre CV</span>
+    </div>
+    <div class="cv-toolbar-actions">
+      <button class="btn-cv-action" onclick="showPage('builder')">← Modifier</button>
+      <button class="btn-cv-action primary" onclick="window.print()">↓ Télécharger PDF</button>
+    </div>
+  </div>
+  <div class="cv-page-wrap">
+    <div id="cv-document"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+/* ─── STATE ─────────────────────────────────── */
+const state = {
+  currentPage: 'landing',
+  currentStep: 1,
+  user: { name: '', email: '' },
+  tags: { langages:[], frameworks:[], outils:[], systemes:[], langues:[] },
+  projets: [],
+  experiences: [],
+  formations: [],
+};
+
+/* ─── PAGE ROUTING ──────────────────────────── */
+function showPage(page, authTab) {
+  ['landing','auth','dashboard','builder','cv'].forEach(p => {
+    document.getElementById('page-'+p).classList.add('hidden');
+  });
+  document.getElementById('page-'+page).classList.remove('hidden');
+  state.currentPage = page;
+  window.scrollTo(0,0);
+  if (page === 'auth' && authTab) switchAuthTab(authTab);
+  if (page === 'builder') initBuilderStep(state.currentStep);
+}
+
+function scrollToFeatures() {
+  document.getElementById('features-anchor').scrollIntoView({behavior:'smooth'});
+}
+
+/* ─── AUTH ──────────────────────────────────── */
+function switchAuthTab(tab) {
+  document.getElementById('tab-signup').classList.toggle('active', tab==='signup');
+  document.getElementById('tab-login' ).classList.toggle('active', tab==='login');
+  document.getElementById('auth-signup-form').classList.toggle('hidden', tab!=='signup');
+  document.getElementById('auth-login-form' ).classList.toggle('hidden', tab!=='login');
+}
+
+function doSignup() {
+  const name  = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  if (!name || !email) { alert('Veuillez remplir tous les champs.'); return; }
+  state.user = { name, email };
+  setDashUser(name);
+  showPage('dashboard');
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  if (!email) { alert('Veuillez entrer votre e-mail.'); return; }
+  const name = email.split('@')[0];
+  state.user = { name, email };
+  setDashUser(name);
+  showPage('dashboard');
+}
+
+function setDashUser(name) {
+  const first = name.split(' ')[0];
+  document.getElementById('dash-greeting').textContent = `Bonjour, ${first} 👋`;
+  document.getElementById('dash-user-name').textContent = first;
+  document.getElementById('dash-avatar-initials').textContent = first[0].toUpperCase();
+}
+
+/* ─── BUILDER STEPS ─────────────────────────── */
+function goStep(n) {
+  document.getElementById('step-'+state.currentStep).classList.add('hidden');
+  document.getElementById('bstep-'+state.currentStep).classList.remove('active');
+  document.getElementById('bstep-'+state.currentStep).classList.add('done');
+  state.currentStep = n;
+  document.getElementById('step-'+n).classList.remove('hidden');
+  document.getElementById('bstep-'+n).classList.remove('done');
+  document.getElementById('bstep-'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function initBuilderStep(n) {
+  for(let i=1;i<=6;i++){
+    document.getElementById('step-'+i).classList.toggle('hidden', i!==n);
+    document.getElementById('bstep-'+i).classList.remove('active','done');
+    if(i<n) document.getElementById('bstep-'+i).classList.add('done');
+    if(i===n) document.getElementById('bstep-'+i).classList.add('active');
+  }
+  // init tags
+  if(n===3) {
+    Object.keys(state.tags).forEach(k => renderTags(k));
+  }
+  if(n===4 && document.getElementById('projets-container').children.length===0) addProjet();
+  if(n===5 && document.getElementById('experiences-container').children.length===0) addExperience();
+  if(n===6 && document.getElementById('formations-container').children.length===0) addFormation();
+}
+
+/* ─── TAG INPUT ─────────────────────────────── */
+function renderTags(key) {
+  const wrap = document.getElementById('tags-'+key);
+  if(!wrap) return;
+  wrap.innerHTML = '';
+  state.tags[key].forEach((tag, i) => {
+    const el = document.createElement('span');
+    el.className = 'tag-item';
+    el.innerHTML = `${tag}<button class="tag-remove" onclick="removeTag('${key}',${i})">×</button>`;
+    wrap.appendChild(el);
+  });
+  const inp = document.createElement('input');
+  inp.className = 'tag-text-input';
+  inp.placeholder = 'Taper + Entrée…';
+  inp.addEventListener('keydown', e => {
+    if(e.key==='Enter'||e.key===',') {
+      e.preventDefault();
+      const val = inp.value.trim().replace(/,$/, '');
+      if(val) { state.tags[key].push(val); renderTags(key); }
+    } else if(e.key==='Backspace' && inp.value==='' && state.tags[key].length) {
+      state.tags[key].pop(); renderTags(key);
+    }
+  });
+  wrap.appendChild(inp);
+  wrap.addEventListener('click', () => inp.focus());
+}
+
+function removeTag(key, i) { state.tags[key].splice(i,1); renderTags(key); }
+
+/* ─── REPEAT BLOCKS: PROJETS ────────────────── */
+let projIdx = 0;
+function addProjet() {
+  const id = projIdx++;
+  state.projets.push({ titre:'', tech:'', desc:'' });
+  const c = document.getElementById('projets-container');
+  const div = document.createElement('div');
+  div.className = 'repeat-block';
+  div.id = 'proj-block-'+id;
+  div.innerHTML = `
+    <div class="repeat-block-header">
+      <span class="repeat-block-title">Projet ${id+1}</span>
+      <button class="btn-remove" onclick="removeBlock('proj',${id})">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-row cols-2">
+        <div class="fg"><label>Titre du projet</label><input type="text" id="proj-${id}-titre" placeholder="Ex : OpenMetric — Plateforme de monitoring"></div>
+        <div class="fg"><label>Technologies utilisées</label><input type="text" id="proj-${id}-tech" placeholder="Python, FastAPI, React, Docker"></div>
+      </div>
+      <div class="fg">
+        <label>Description (une ligne par point, verbes d'action)</label>
+        <textarea id="proj-${id}-desc" rows="4" placeholder="Conçu une API REST ingérant 10 000 événements/s avec latence < 50 ms&#10;Déployé via Docker Compose sur VPS, réduisant le coût d'infra de 40 %"></textarea>
+        <div class="field-hint">Une puce par ligne. Commencez chaque ligne par un verbe d'action : Conçu, Développé, Automatisé, Intégré…</div>
+      </div>
+    </div>`;
+  c.appendChild(div);
+}
+
+/* ─── REPEAT BLOCKS: EXPÉRIENCES ────────────── */
+let expIdx = 0;
+function addExperience() {
+  const id = expIdx++;
+  state.experiences.push({});
+  const c = document.getElementById('experiences-container');
+  const div = document.createElement('div');
+  div.className = 'repeat-block';
+  div.id = 'exp-block-'+id;
+  div.innerHTML = `
+    <div class="repeat-block-header">
+      <span class="repeat-block-title">Expérience ${id+1}</span>
+      <button class="btn-remove" onclick="removeBlock('exp',${id})">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-row cols-2">
+        <div class="fg"><label>Entreprise</label><input type="text" id="exp-${id}-ent" placeholder="Doctolib, Thales, BNP Paribas…"></div>
+        <div class="fg"><label>Ville / Pays</label><input type="text" id="exp-${id}-ville" placeholder="Paris, France"></div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="fg"><label>Poste occupé</label><input type="text" id="exp-${id}-poste" placeholder="Ingénieur Backend (Alternance)"></div>
+        <div class="fg"><label>Période</label><input type="text" id="exp-${id}-dates" placeholder="Jan 2022 – Présent"></div>
+      </div>
+      <div class="fg">
+        <label>Réalisations (une par ligne — Méthode Action = Résultat)</label>
+        <textarea id="exp-${id}-desc" rows="4" placeholder="Refactorisé le service de prise de RDV, réduisant le temps de réponse de 340 ms à 90 ms&#10;Migré 3 services vers Kubernetes, abaissant le coût AWS de 28 % sur 6 mois"></textarea>
+        <div class="field-hint">Chaque ligne = une puce. Format idéal : Verbe + contexte + résultat chiffré.</div>
+      </div>
+    </div>`;
+  c.appendChild(div);
+}
+
+/* ─── REPEAT BLOCKS: FORMATIONS ─────────────── */
+let formIdx = 0;
+function addFormation() {
+  const id = formIdx++;
+  state.formations.push({});
+  const c = document.getElementById('formations-container');
+  const div = document.createElement('div');
+  div.className = 'repeat-block';
+  div.id = 'form-block-'+id;
+  div.innerHTML = `
+    <div class="repeat-block-header">
+      <span class="repeat-block-title">Formation ${id+1}</span>
+      <button class="btn-remove" onclick="removeBlock('form',${id})">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-row cols-2">
+        <div class="fg"><label>Diplôme</label><input type="text" id="form-${id}-diplome" placeholder="Diplôme d'Ingénieur, Master 2, Licence…"></div>
+        <div class="fg"><label>Spécialité</label><input type="text" id="form-${id}-spe" placeholder="Génie Informatique, Data Science…"></div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="fg"><label>Établissement</label><input type="text" id="form-${id}-univ" placeholder="INSA Lyon, Université Paris-Saclay…"></div>
+        <div class="fg"><label>Ville</label><input type="text" id="form-${id}-ville" placeholder="Lyon, Paris, Bordeaux…"></div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="fg"><label>Années</label><input type="text" id="form-${id}-dates" placeholder="2018 – 2021"></div>
+        <div class="fg"><label>Classement / Mention <span class="optional">(optionnel)</span></label><input type="text" id="form-${id}-rang" placeholder="Major de promotion · Top 5 %"></div>
+      </div>
+    </div>`;
+  c.appendChild(div);
+}
+
+function removeBlock(type, id) {
+  const el = document.getElementById(type+'-block-'+id);
+  if(el) el.remove();
+}
+
+/* ─── CV GENERATION ─────────────────────────── */
+function collectData() {
+  const g = id => (document.getElementById(id)||{}).value || '';
+  // save tags
+  ['langages','frameworks','outils','systemes','langues'].forEach(k => {
+    const inp = document.querySelector('#tags-'+k+' .tag-text-input');
+    if(inp && inp.value.trim()) { state.tags[k].push(inp.value.trim()); }
+  });
+
+  // collect projets
+  const projs = [];
+  document.querySelectorAll('[id^="proj-"][id$="-titre"]').forEach(el => {
+    const i = el.id.split('-')[1];
+    const titre = g('proj-'+i+'-titre');
+    if(!titre) return;
+    projs.push({ titre, tech: g('proj-'+i+'-tech'), desc: g('proj-'+i+'-desc') });
+  });
+
+  // collect experiences
+  const exps = [];
+  document.querySelectorAll('[id^="exp-"][id$="-ent"]').forEach(el => {
+    const i = el.id.split('-')[1];
+    const ent = g('exp-'+i+'-ent');
+    if(!ent) return;
+    exps.push({ ent, ville: g('exp-'+i+'-ville'), poste: g('exp-'+i+'-poste'), dates: g('exp-'+i+'-dates'), desc: g('exp-'+i+'-desc') });
+  });
+
+  // collect formations
+  const forms = [];
+  document.querySelectorAll('[id^="form-"][id$="-diplome"]').forEach(el => {
+    const i = el.id.split('-')[1];
+    const diplome = g('form-'+i+'-diplome');
+    if(!diplome) return;
+    forms.push({ diplome, spe: g('form-'+i+'-spe'), univ: g('form-'+i+'-univ'), ville: g('form-'+i+'-ville'), dates: g('form-'+i+'-dates'), rang: g('form-'+i+'-rang') });
+  });
+
+  return {
+    prenom:    g('f-prenom'),
+    nom:       g('f-nom'),
+    tel:       g('f-tel'),
+    email:     g('f-email'),
+    github:    g('f-github'),
+    linkedin:  g('f-linkedin'),
+    portfolio: g('f-portfolio'),
+    poste:     g('f-poste'),
+    accroche:  g('f-accroche'),
+    tags:      state.tags,
+    projets:   projs,
+    exps,
+    forms,
+  };
+}
+
+function esc(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function bulletsHTML(text, listClass) {
+  if(!text.trim()) return '';
+  return text.trim().split('\n').filter(l=>l.trim()).map(l=>
+    `<li>${esc(l.trim())}</li>`
+  ).join('');
+}
+
+function generateCV() {
+  const d = collectData();
+
+  // contact line
+  let contacts = [];
+  if(d.tel)       contacts.push(`<span>☎ ${esc(d.tel)}</span>`);
+  if(d.email)     contacts.push(`<span>✉ <a href="mailto:${esc(d.email)}">${esc(d.email)}</a></span>`);
+  if(d.github)    contacts.push(`<span>⊞ ${esc(d.github)}</span>`);
+  if(d.linkedin)  contacts.push(`<span>in ${esc(d.linkedin)}</span>`);
+  if(d.portfolio) contacts.push(`<span>⌘ ${esc(d.portfolio)}</span>`);
+
+  // skills
+  const skillRows = [
+    { label:'Langages',        vals: d.tags.langages   },
+    { label:'Frameworks',      vals: d.tags.frameworks },
+    { label:'Outils / Cloud',  vals: d.tags.outils     },
+    { label:'Systèmes / Matériel', vals: d.tags.systemes },
+    { label:'Langues',         vals: d.tags.langues    },
+  ].filter(r => r.vals && r.vals.length > 0);
+
+  // projets
+  const projetsHTML = d.projets.map(p => `
+    <div class="cv-proj-item">
+      <div class="cv-proj-header">
+        <span class="cv-proj-title">${esc(p.titre)}</span>
+        <span class="cv-proj-tech">${esc(p.tech)}</span>
+      </div>
+      ${p.desc ? `<ul class="cv-proj-bullets">${bulletsHTML(p.desc)}</ul>` : ''}
+    </div>`).join('');
+
+  // experiences
+  const expsHTML = d.exps.map(e => `
+    <div class="cv-exp-item">
+      <div class="cv-exp-header">
+        <span class="cv-exp-role">${esc(e.poste)}</span>
+        <span class="cv-exp-dates">${esc(e.dates)}</span>
+      </div>
+      <div class="cv-exp-company">${esc(e.ent)}${e.ville ? ' · ' + esc(e.ville) : ''}</div>
+      ${e.desc ? `<ul class="cv-exp-bullets">${bulletsHTML(e.desc)}</ul>` : ''}
+    </div>`).join('');
+
+  // formations
+  const formsHTML = d.forms.map(f => `
+    <div class="cv-edu-item">
+      <div class="cv-edu-header">
+        <span class="cv-edu-degree">${esc(f.diplome)}${f.spe ? ' — ' + esc(f.spe) : ''}</span>
+        <span class="cv-edu-dates">${esc(f.dates)}</span>
+      </div>
+      <div class="cv-edu-sub">${esc(f.univ)}${f.ville ? ' · ' + esc(f.ville) : ''}${f.rang ? ' · <em>' + esc(f.rang) + '</em>' : ''}</div>
+    </div>`).join('');
+
+  const html = `
+    <div class="cv-header-section">
+      <div class="cv-full-name">${esc(d.prenom)} ${esc(d.nom)}</div>
+      ${d.poste ? `<div class="cv-target-title">${esc(d.poste)}</div>` : ''}
+      <div class="cv-contact-line">${contacts.join('')}</div>
+    </div>
+
+    ${d.accroche ? `
+    <div class="cv-section">
+      <div class="cv-section-title">Résumé professionnel</div>
+      <div class="cv-accroche">${esc(d.accroche)}</div>
+    </div>` : ''}
+
+    ${skillRows.length ? `
+    <div class="cv-section">
+      <div class="cv-section-title">Compétences techniques</div>
+      <div class="cv-skills-grid">
+        ${skillRows.map(r => `
+          <div class="cv-skill-cat">${esc(r.label)}</div>
+          <div class="cv-skill-vals">${r.vals.map(esc).join(', ')}</div>
+        `).join('')}
+      </div>
+    </div>` : ''}
+
+    ${d.projets.length ? `
+    <div class="cv-section">
+      <div class="cv-section-title">Projets</div>
+      ${projetsHTML}
+    </div>` : ''}
+
+    ${d.exps.length ? `
+    <div class="cv-section">
+      <div class="cv-section-title">Expérience professionnelle</div>
+      ${expsHTML}
+    </div>` : ''}
+
+    ${d.forms.length ? `
+    <div class="cv-section">
+      <div class="cv-section-title">Formation</div>
+      ${formsHTML}
+    </div>` : ''}
+  `;
+
+  document.getElementById('cv-document').innerHTML = html;
+  showPage('cv');
+}
+
+/* ─── INIT ──────────────────────────────────── */
+// init tag inputs on page-builder show
+document.addEventListener('DOMContentLoaded', () => {
+  ['langages','frameworks','outils','systemes','langues'].forEach(k => {
+    const wrap = document.getElementById('tags-'+k);
+    if(!wrap) return;
+    const inp = document.createElement('input');
+    inp.className = 'tag-text-input';
+    inp.placeholder = 'Taper + Entrée…';
+    inp.addEventListener('keydown', e => {
+      if(e.key==='Enter'||e.key===',') {
+        e.preventDefault();
+        const val = inp.value.trim().replace(/,$/, '');
+        if(val) { state.tags[k].push(val); renderTags(k); }
+      } else if(e.key==='Backspace' && inp.value==='' && state.tags[k].length) {
+        state.tags[k].pop(); renderTags(k);
+      }
+    });
+    wrap.appendChild(inp);
+    wrap.addEventListener('click', () => inp.focus());
+  });
+});
+</script>
+</body>
+</html>
